@@ -1,35 +1,33 @@
-# HAJE ATTENDANCE — starter project
+# HAJE ATTENDANCE
 
-## Aturan
-- Absen masuk satu kali per karyawan per tanggal WIB.
-- Sebelum 09.00 WIB: `HADIR`.
-- Mulai 09.00 WIB: `TERLAMBAT`.
-- Tidak ada check-in: belum tercatat; status ALPHA perlu direkap setelah hari kerja selesai.
-- Jam/status dihitung di Cloudflare Worker, bukan dari jam perangkat.
+Website absensi foto pekerja lapangan PT Haje Sekula Utamaindo.
 
-## Komponen
-- `index.html`, `style.css`, `app.js`: halaman karyawan.
-- `admin.html`, `admin.js`: dashboard admin.
-- `worker.js`: API.
-- `schema.sql`: tabel dan contoh data.
-- `wrangler.toml`: konfigurasi Cloudflare.
+## Halaman
+- Karyawan: /index.html
+- Admin: /admin/
 
-## Deploy ringkas
-1. Buat Cloudflare D1 database bernama `haje-attendance`, lalu jalankan isi `schema.sql`.
-2. Buat bucket R2 bernama `haje-attendance-photos`.
-3. Isi `database_id` pada `wrangler.toml`.
-4. Deploy Worker dengan Wrangler (`npx wrangler deploy`).
-5. Atur secret Worker `ADMIN_TOKEN` dengan nilai acak yang kuat (`npx wrangler secret put ADMIN_TOKEN`).
-6. Ganti `GANTI_DENGAN_URL_CLOUDFLARE_WORKER` pada `app.js` dan `admin.js` dengan URL Worker.
-7. Hosting file HTML/CSS/JS melalui GitHub Pages atau Cloudflare Pages.
-8. Ganti data contoh karyawan di D1 dengan data sebenarnya.
+## Aturan absensi
+- Sebelum 09.00 WIB: HADIR.
+- Mulai 09.00 WIB: TERLAMBAT.
+- Satu kali absensi per karyawan per tanggal WIB.
+- Jam/status dihitung oleh Cloudflare Worker, bukan jam HP.
+- Tidak absen belum otomatis ALPHA; admin perlu menutup rekap setelah hari kerja selesai.
 
-## Penting
-- Halaman admin meminta token rahasia. Jangan taruh token di file JavaScript publik.
-- Foto dilayani melalui endpoint admin yang memerlukan token.
-- Browser kamera membutuhkan HTTPS atau localhost.
-- Foto adalah bukti visual, bukan pengenalan wajah/face matching.
-- Tambahkan nama karyawan melalui SQL D1, misalnya:
-  `INSERT INTO employees(id,name,employee_code) VALUES('emp-003','Nama Karyawan','H-003');`
-- CORS pada starter ini dibuka untuk memudahkan uji coba. Untuk produksi, batasi origin ke domain website.
-- Tambahkan autentikasi karyawan, perlindungan spam/rate-limit, retensi/penghapusan foto, serta kebijakan privasi sebelum dipakai operasional.
+## Fitur
+- Foto langsung dari kamera HP.
+- Pilih nama dan isi proyek/lokasi.
+- Dashboard admin terpisah dengan token server-side.
+- Rekap tanggal/proyek, foto, ekspor CSV.
+- Tambah dan nonaktifkan karyawan.
+
+## Deploy backend Cloudflare
+1. Buat D1 database haje-attendance, lalu jalankan schema.sql.
+2. Buat R2 bucket haje-attendance-photos.
+3. Isi database_id pada wrangler.toml.
+4. Jalankan npx wrangler secret put ADMIN_TOKEN dan masukkan token acak kuat.
+5. Deploy Worker dengan npx wrangler deploy.
+6. Ganti GANTI_DENGAN_URL_CLOUDFLARE_WORKER di app.js dan admin/admin.js.
+7. Aktifkan GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).
+
+## Keamanan dan privasi
+API admin (rekap, foto, dan kelola karyawan) memerlukan token yang diverifikasi Worker. Jangan simpan token dalam source code publik. Untuk membatasi akses URL /admin/ juga, pasang Cloudflare Access. Batasi CORS ke domain situs saat produksi, aktifkan rate limiting/Turnstile, dan tetapkan retensi/penghapusan foto serta pemberitahuan privasi. Foto adalah bukti visual, bukan face recognition. Kamera browser memerlukan HTTPS.
