@@ -15,7 +15,9 @@ Website absensi foto pekerja lapangan PT Haje Sekula Utamaindo.
 
 ## Fitur
 - Foto langsung dari kamera HP.
-- Pilih nama dan isi proyek/lokasi.
+- Karyawan mengetik nama sendiri; nama baru otomatis masuk ke daftar karyawan.
+- Isi proyek/lokasi dan ambil foto wajah.
+- Admin dapat menghapus foto tanpa menghapus catatan kehadiran.
 - Dashboard admin terpisah dengan token server-side.
 - Rekap tanggal/proyek, foto, ekspor CSV.
 - Tambah dan nonaktifkan karyawan.
