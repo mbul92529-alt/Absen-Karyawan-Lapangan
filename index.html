@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HAJE ATTENDANCE</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><b>HAJE ATTENDANCE</b><small>Absensi pekerja lapangan</small></div><a href="admin.html">Admin</a></header>
+<main class="wrap">
+  <section class="hero"><p class="eyebrow">SISTEM KEHADIRAN LAPANGAN</p><h1>Absensi Foto Wajah</h1><p>Ambil foto langsung dari kamera dan kirim absensi harian Anda.</p><div class="clock" id="clock">Memuat waktu server…</div></section>
+  <section class="card">
+    <h2>Data karyawan</h2>
+    <label>Nama karyawan<select id="employee"><option value="">Memuat daftar karyawan…</option></select></label>
+    <label>Lokasi / proyek<input id="project" placeholder="Contoh: Tropical Villa" maxlength="100"></label>
+    <label>Catatan (opsional)<input id="notes" placeholder="Catatan singkat" maxlength="250"></label>
+    <h2>Foto wajah</h2>
+    <p class="muted">Pastikan wajah terlihat jelas dan gunakan kamera langsung.</p>
+    <div class="camera"><video id="video" autoplay playsinline></video><canvas id="canvas" hidden></canvas><div id="cameraHint">Kamera belum diaktifkan</div></div>
+    <div class="actions"><button class="secondary" id="startCamera">Aktifkan kamera</button><button class="secondary" id="takePhoto" disabled>Ambil foto</button></div>
+    <img id="preview" alt="Pratinjau foto absensi" hidden>
+    <button class="primary" id="submit" disabled>Kirim absensi</button>
+    <p id="message" role="status"></p>
+  </section>
+  <p class="foot">Gunakan perangkat pribadi dan pastikan koneksi internet stabil.</p>
+</main>
+<script src="app.js"></script>
+</body></html>
